@@ -52,8 +52,7 @@ class MultipleFilesUploadController extends ActionController
         return $this->htmlResponse();
     }
 
-    #[IgnoreValidation(['value' => 'item'])]
-    public function editAction(Multiplefiles $item): ResponseInterface
+    public function editAction(#[IgnoreValidation] Multiplefiles $item): ResponseInterface
     {
         $this->view->assignMultiple([
             'item' => $item,

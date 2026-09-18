@@ -4,49 +4,47 @@ declare(strict_types=1);
 
 namespace Derhansen\ExtbaseUpload\Domain\Model;
 
-use TYPO3\CMS\Extbase\Annotation\FileUpload;
+use TYPO3\CMS\Extbase\Attribute\FileUpload;
+use TYPO3\CMS\Extbase\Attribute\Validate;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
-use TYPO3\CMS\Extbase\Annotation\Validate;
 
 class Multiplefiles extends AbstractEntity
 {
-    #[Validate([
-        'validator' => 'NotEmpty'
-    ])]
+    #[Validate(validator: 'NotEmpty')]
     protected string $title = '';
 
-    #[FileUpload([
-        'validation' => [
+    #[FileUpload(
+        validation: [
             'required' => true,
             'maxFiles' => 1,
             'fileSize' => ['minimum' => '0K', 'maximum' => '2M'],
             'mimeType' => ['allowedMimeTypes' => ['image/jpeg']],
         ],
-        'uploadFolder' => '1:/user_upload/extbase_single_file/'
-    ])]
+        uploadFolder: '1:/user_upload/extbase_single_file/'
+    )]
     protected ?FileReference $file1 = null;
 
-    #[FileUpload([
-        'validation' => [
-            'required' => false,
+    #[FileUpload(
+        validation: [
+            'required' => true,
             'maxFiles' => 1,
             'fileSize' => ['minimum' => '0K', 'maximum' => '2M'],
             'mimeType' => ['allowedMimeTypes' => ['image/jpeg']],
         ],
-        'uploadFolder' => '1:/user_upload/extbase_single_file/'
-    ])]
+        uploadFolder: '1:/user_upload/extbase_single_file/'
+    )]
     protected ?FileReference $file2 = null;
 
-    #[FileUpload([
-        'validation' => [
-            'required' => false,
+    #[FileUpload(
+        validation: [
+            'required' => true,
             'maxFiles' => 1,
             'fileSize' => ['minimum' => '0K', 'maximum' => '2M'],
             'mimeType' => ['allowedMimeTypes' => ['image/jpeg']],
         ],
-        'uploadFolder' => '1:/user_upload/extbase_single_file/'
-    ])]
+        uploadFolder: '1:/user_upload/extbase_single_file/'
+    )]
     protected ?FileReference $file3 = null;
 
     public function getTitle(): string
