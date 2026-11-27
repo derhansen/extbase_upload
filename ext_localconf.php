@@ -18,7 +18,7 @@ ExtensionUtility::configurePlugin(
     ],
     // non-cacheable actions
     [
-        SingleFileUploadController::class => 'list,new,create,show,edit,update',
+        SingleFileUploadController::class => 'new,create,edit,update',
     ],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
@@ -57,7 +57,7 @@ ExtensionUtility::configurePlugin(
     ],
     // non-cacheable actions
     [
-        MultiFileUploadController::class => 'list,new,create,show,edit,update',
+        MultiFileUploadController::class => 'new,create,edit,update',
     ],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
@@ -70,7 +70,7 @@ ExtensionUtility::configurePlugin(
     ],
     // non-cacheable actions
     [
-        MultipleFilesUploadController::class => 'list,new,create,show,edit,update',
+        MultipleFilesUploadController::class => 'new,create,edit,update',
     ],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
