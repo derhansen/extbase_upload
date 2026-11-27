@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:if condition="{file}">
+    <f:then>
+        <f:variable name="resource" value="{file.originalResource}" />
+        <div>
+            <f:if condition="{resource.publicUrl}">
+                <f:then>
+                    <a href="{resource.publicUrl}" target="_blank" rel="noopener">{resource.name}</a>
+                </f:then>
+                <f:else>{resource.name}</f:else>
+            </f:if>
+            ({resource.mimeType}, <f:format.bytes>{resource.size}</f:format.bytes>)
+        </div>
+        <f:if condition="{resource.type} == 2">
+            <div>
+                <f:image image="{file}" maxWidth="300" maxHeight="300" alt="{resource.name}" />
+            </div>
+        </f:if>
+    </f:then>
+    <f:else>
+        <div>No file</div>
+    </f:else>
+</f:if>

@@ -8,7 +8,8 @@
     <ul>
         <f:for each="{items}" as="item">
             <li>
-                {item.title} <f:link.action action="edit" arguments="{item: item}">Edit</f:link.action>
+                <f:link.action action="show" arguments="{item: item}">{item.title}</f:link.action>
+                <f:link.action action="edit" arguments="{item: item}">Edit</f:link.action>
             </li>
         </f:for>
     </ul>

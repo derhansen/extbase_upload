@@ -3,6 +3,19 @@
 <f:layout name="Default" />
 
 <f:section name="main">
-    <h1>Show </h1>
-    <p>Title: {item.title}</p>
+    <h1>{item.title}</h1>
+
+    <h2>Files</h2>
+    <f:for each="{item.files}" as="file">
+        <f:render partial="FileReference" arguments="{file: file}" />
+    </f:for>
+    <f:if condition="{item.files -> f:count()} == 0">
+        <div>No files</div>
+    </f:if>
+
+    <p>
+        <f:link.action action="edit" arguments="{item: item}">Edit</f:link.action>
+        |
+        <f:link.action action="list">Back</f:link.action>
+    </p>
 </f:section>

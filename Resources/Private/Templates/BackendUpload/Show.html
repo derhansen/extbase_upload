@@ -3,6 +3,13 @@
 <f:layout name="Module" />
 
 <f:section name="Content">
-    <h1>Show </h1>
-    <p>Title: {item.title}</p>
+    <h1>{item.title}</h1>
+
+    <h2>File</h2>
+    <f:render partial="FileReference" arguments="{file: item.file}" />
+
+    <p>
+        <f:link.action action="edit" arguments="{item: item}" class="btn btn-default">Edit</f:link.action>
+        <f:link.action action="list" class="btn btn-default">Back</f:link.action>
+    </p>
 </f:section>

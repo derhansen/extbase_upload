@@ -3,6 +3,14 @@
 <f:layout name="Default" />
 
 <f:section name="main">
-    <h1>Show </h1>
-    <p>Title: {item.title}</p>
+    <h1>{item.title}</h1>
+
+    <h2>File</h2>
+    <f:render partial="FileReference" arguments="{file: item.file}" />
+
+    <p>
+        <f:link.action action="edit" arguments="{item: item}">Edit</f:link.action>
+        |
+        <f:link.action action="list">Back</f:link.action>
+    </p>
 </f:section>
