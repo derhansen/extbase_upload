@@ -13,7 +13,7 @@ $EM_CONF[$_EXTKEY] = [
     'version' => '0.0.0',
     'constraints' => [
         'depends' => [
-            'typo3' => '13.0.0-13.5.99',
+            'typo3' => '*',
         ],
         'conflicts' => [],
         'suggests' => [],
